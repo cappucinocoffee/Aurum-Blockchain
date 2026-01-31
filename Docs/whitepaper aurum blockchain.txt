@@ -1,0 +1,290 @@
+# AURUM PoW BLOCKCHAIN
+
+## Whitepaper v1.0
+
+**A probabilistic Proof-of-Work blockchain inspired by natural gold mining**
+
+---
+
+## 1. Pendahuluan
+
+Sebagian besar blockchain Proof-of-Work (PoW) modern menggunakan model reward deterministik, di mana setiap blok menghasilkan jumlah koin yang pasti. Model ini berbeda dengan proses ekstraksi sumber daya di dunia nyata, khususnya pertambangan emas, di mana tidak setiap lahan mengandung emas dan jumlah kandungannya tidak seragam.
+
+**Aurum PoW** memperkenalkan pendekatan baru dalam desain blockchain PoW: *probabilistic mining rewards*. Dalam sistem ini, setiap blok selalu memberikan reward dasar untuk menjaga keberlangsungan jaringan, namun tambahan reward (deposit emas) hanya muncul secara probabilistik dan tidak dapat diprediksi.
+
+Tujuan utama Aurum adalah menciptakan blockchain publik yang:
+
+* Adil bagi penambang CPU kecil
+* Tahan terhadap ASIC dan GPU
+* Memiliki distribusi koin alami dan tidak eksploitatif
+* Menyediakan privasi transaksi secara default
+
+---
+
+## 2. Filosofi Desain
+
+Aurum PoW terinspirasi langsung dari pertambangan emas alami:
+
+* Tidak semua blok mengandung emas
+* Kandungan emas tidak merata
+* Deposit besar sangat langka
+* Penambang tetap mendapatkan upah dasar
+
+Filosofi ini menciptakan dinamika ekonomi yang lebih organik, mengurangi dominasi penambang besar, dan memberikan insentif jangka panjang bagi partisipan jaringan.
+
+---
+
+## 3. Spesifikasi Jaringan
+
+| Parameter         | Nilai                             |
+| ----------------- | --------------------------------- |
+| Konsensus         | Proof of Work (CPU-only)          |
+| Target block time | 120 detik                         |
+| Max supply        | 100.000.000 koin                  |
+| Privasi transaksi | Anonim (RingCT + Stealth Address) |
+| Kode sumber       | Open-source                       |
+
+---
+
+## 4. Konsensus Proof of Work
+
+### 4.1 Algoritma PoW
+
+Aurum menggunakan algoritma PoW berbasis **RandomX-style** yang dimodifikasi agar:
+
+* Optimal untuk CPU
+* Boros memori (memory-hard)
+* Tidak efisien untuk GPU dan ASIC
+
+Seed RandomX diambil dari block height dan di-*reseed* secara periodik untuk mencegah optimasi perangkat keras khusus.
+
+### 4.2 Tujuan Desain
+
+* Menjaga desentralisasi penambang
+* Menurunkan hambatan masuk
+* Menghindari sentralisasi hash power
+
+---
+
+## 5. Model Emisi Koin
+
+### 5.1 Total Supply
+
+Total supply Aurum dibatasi secara keras (hard cap) sebesar:
+
+> **100.000.000 koin**
+
+Tidak ada mekanisme inflasi tak terbatas.
+
+---
+
+### 5.2 Fase Bootstrap (Blok 1 – 1.000.000)
+
+Untuk memastikan jaringan dapat hidup sejak awal tanpa premine terpusat, Aurum menerapkan fase bootstrap:
+
+* 1.000.000 blok pertama
+* Reward tetap: **1 koin per blok**
+* Tidak ada deposit emas
+* Terbuka untuk semua penambang
+
+Total emisi fase ini adalah **1.000.000 koin**, didistribusikan sepenuhnya melalui mekanisme mining publik.
+
+---
+
+### 5.3 Fase Tambang Emas (Setelah Blok 1.000.000)
+
+Setelah fase bootstrap selesai, emisi koin Aurum dibagi menjadi dua komponen utama:
+
+1. **Base Reward** – reward dasar yang diberikan pada setiap blok
+2. **Deposit Reward** – reward tambahan probabilistik (emas tambang)
+
+Pembagian total emisi pasca-bootstrap adalah sebagai berikut:
+
+* ±85% dialokasikan untuk base reward
+* ±15% dialokasikan untuk deposit reward
+
+Pendekatan ini menjaga stabilitas jaringan sekaligus menciptakan kelangkaan alami seperti pertambangan emas dunia nyata.
+
+---
+
+### 5.4 Base Reward Curve
+
+Base reward Aurum menurun secara **eksponensial halus** seiring bertambahnya block height. Model ini dipilih untuk menghindari kejutan ekonomi yang biasa terjadi pada mekanisme halving keras.
+
+Secara konseptual, base reward mengikuti fungsi peluruhan eksponensial terhadap block height, sehingga:
+
+* Reward awal cukup menarik bagi penambang
+* Reward menurun perlahan dalam jangka panjang
+* Tidak pernah meningkat kembali
+
+Nilai konstanta presisi diimplementasikan di dalam kode sumber dan dapat diaudit secara publik.
+
+---
+
+### 5.5 Deposit Reward (Emas Tambang)
+
+Deposit reward merupakan reward tambahan yang:
+
+* Tidak muncul di setiap blok
+* Ditentukan secara deterministik dari hash blok
+* Tidak dapat diprediksi sebelum blok ditemukan
+
+Deposit reward bersifat probabilistik dan dirancang untuk menyumbang sekitar **15% dari total emisi pasca-bootstrap**.
+
+Untuk memastikan total supply tidak melampaui hard cap, besaran dan probabilitas deposit reward **menurun secara otomatis** seiring berkurangnya sisa supply yang tersedia.
+
+---
+
+### 5.6 Kontrol Hard Cap
+
+Aurum memastikan bahwa total emisi tidak pernah melampaui batas maksimum dengan mekanisme berikut:
+
+* Semua reward dibatasi oleh sisa supply
+* Pembulatan reward selalu dilakukan ke bawah
+* Emisi berhenti sepenuhnya setelah hard cap tercapai
+
+Setelah seluruh supply tercetak, penambang hanya memperoleh insentif dari biaya transaksi.
+
+---
+
+### 5.2 Fase Bootstrap (Blok 1 – 1.000.000)
+
+Untuk memastikan jaringan dapat hidup sejak awal tanpa premine terpusat, Aurum menerapkan fase bootstrap:
+
+* 1.000.000 blok pertama
+* Reward tetap: **1 koin per blok**
+* Tidak ada deposit emas
+* Terbuka untuk semua penambang
+
+Model ini memungkinkan distribusi awal yang adil dan luas, sekaligus memberikan insentif bagi penambang awal untuk mengamankan jaringan.
+
+Durasi estimasi fase bootstrap:
+
+> ±3,8 tahun (dengan block time 120 detik)
+
+---
+
+### 5.3 Fase Tambang Emas (Setelah Blok 1.000.000)
+
+Setelah fase bootstrap selesai, reward blok terdiri dari dua komponen:
+
+1. **Base Reward** – diberikan di setiap blok
+2. **Deposit Reward** – reward tambahan probabilistik
+
+#### Base Reward
+
+* Diberikan di setiap blok
+* Menurun secara bertahap seiring waktu
+* Menjamin keberlangsungan jaringan
+
+#### Deposit Reward (Emas)
+
+* Tidak selalu muncul
+* Ditentukan secara deterministik dari hash blok
+* Tidak dapat diprediksi sebelum blok ditemukan
+
+Contoh distribusi probabilistik:
+
+| Probabilitas | Reward      |
+| ------------ | ----------- |
+| 92%          | 0           |
+| 7%           | 2–5         |
+| 0.9%         | 20–50       |
+| 0.09%        | 200–500     |
+| 0.01%        | 2.000–5.000 |
+
+---
+
+## 6. Penentuan Deposit Emas
+
+Deposit emas ditentukan menggunakan fungsi deterministik berbasis hash:
+
+```
+seed = H(block_header || prev_hash || height)
+score = seed mod 1_000_000
+```
+
+Mapping skor ke reward memastikan:
+
+* Tidak ada manipulasi miner
+* Tidak ada eksploitasi grinding
+* Semua node mencapai konsensus yang sama
+
+---
+
+## 7. Privasi Transaksi
+
+Aurum menerapkan privasi sebagai fitur default menggunakan:
+
+* **Ring Signatures** untuk menyembunyikan pengirim
+* **Stealth Addresses** untuk menyembunyikan penerima
+* **Confidential Transactions (RingCT)** untuk menyembunyikan jumlah
+
+Dengan pendekatan ini, tidak ada alamat publik atau saldo yang dapat dilihat secara langsung di blockchain.
+
+---
+
+## 8. Struktur Blok
+
+```
+Block {
+  header {
+    prev_hash
+    merkle_root
+    timestamp
+    nonce
+  }
+  transactions (RingCT)
+  coinbase {
+    base_reward
+    deposit_reward (optional)
+  }
+}
+```
+
+---
+
+## 9. Penyesuaian Difficulty
+
+Untuk menjaga target block time 120 detik:
+
+* Difficulty disesuaikan setiap blok
+* Algoritma: LWMA atau Digishield
+* Responsif terhadap fluktuasi hash rate CPU
+
+---
+
+## 10. Keamanan & Ketahanan Jaringan
+
+Aurum dirancang untuk menahan:
+
+* Sentralisasi ASIC
+* Instamine dan premine terselubung
+* Block withholding
+* Jackpot mining manipulation
+
+Keamanan dicapai melalui desain PoW, reward deterministik, dan open-source governance.
+
+---
+
+## 11. Open Source & Governance
+
+Kode sumber Aurum tersedia secara publik dan dapat diaudit oleh siapa pun.
+
+Pengembangan dilakukan melalui mekanisme proposal terbuka (AIP – Aurum Improvement Proposal), memungkinkan komunitas untuk:
+
+* Mengusulkan perubahan
+* Memperbaiki bug
+* Meningkatkan protokol
+
+---
+
+## 12. Penutup
+
+Aurum PoW adalah eksperimen serius dalam mendesain blockchain Proof-of-Work yang lebih adil, alami, dan berkelanjutan. Dengan menggabungkan reward dasar yang stabil dan deposit emas probabilistik, Aurum menawarkan alternatif nyata terhadap model PoW konvensional.
+
+Tujuan utama Aurum bukan sekadar menciptakan koin baru, tetapi membangun sistem ekonomi digital yang meniru kelangkaan dan ketidakpastian sumber daya alam secara transparan dan terdesentralisasi.
+
+---
+
+**Aurum PoW — Mine Fair. Mine Free.**
